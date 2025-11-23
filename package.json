@@ -1,0 +1,41 @@
+{
+  "name": "npc-syntax-highlight",
+  "displayName": ".NPC Syntax Highlight",
+  "description": "Syntax highlighting for .npc files created by CipSoft",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "npc",
+        "aliases": [
+          "NPC",
+          "npc"
+        ],
+        "extensions": [
+          ".npc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "npc",
+        "scopeName": "source.npc",
+        "path": "./syntaxes/npc.tmLanguage.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "publisher": "",
+  "license": "MIT"
+}
+

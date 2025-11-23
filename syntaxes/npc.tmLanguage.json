@@ -1,0 +1,159 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "NPC",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#behavior-block"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#assignments"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.number-sign.npc",
+      "match": "#.*$"
+    },
+    "behavior-block": {
+      "patterns": [
+        {
+          "name": "meta.block.npc",
+          "begin": "\\bBehavior\\s*=",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.npc"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.block.end.npc"
+            }
+          },
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "name": "punctuation.definition.block.begin.npc",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.definition.block.end.npc",
+          "match": "\\}"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.npc",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#variables"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.npc",
+          "match": "\\b(Behavior|ADDRESS|BUSY|VANISH|Idle|Queue|NOP)\\b"
+        },
+        {
+          "name": "keyword.other.npc",
+          "match": "\\b(Topic|Type|Amount|Price|Data|Delete|CreateMoney)\\b"
+        },
+        {
+          "name": "constant.language.npc",
+          "match": "\\b(male|female)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.npc",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.comparison.npc",
+          "match": "(>=|<=|>|<)"
+        },
+        {
+          "name": "keyword.operator.assignment.npc",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.npc",
+          "match": "\\*"
+        },
+        {
+          "name": "punctuation.separator.npc",
+          "match": ","
+        },
+        {
+          "name": "keyword.operator.logical.npc",
+          "match": "!"
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.npc",
+      "match": "\\b\\d+\\b"
+    },
+    "variables": {
+      "name": "variable.parameter.npc",
+      "match": "(%[NP1-9]|%\\d+)"
+    },
+    "functions": {
+      "name": "entity.name.function.npc",
+      "match": "\\b(Count|Delete|CreateMoney)\\s*\\(",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.npc"
+        }
+      }
+    },
+    "assignments": {
+      "patterns": [
+        {
+          "name": "meta.assignment.npc",
+          "match": "\\b(Topic|Type|Amount|Price|Data)\\s*=",
+          "captures": {
+            "1": {
+              "name": "keyword.other.npc"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.npc"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scopeName": "source.npc"
+}
